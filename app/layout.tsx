@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Libre_Franklin, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { PageTransition } from "@/components/page-transition";
 import { Reveal } from "@/components/reveal";
+import { InstallHint } from "@/components/install-hint";
 
 // A printed-report pairing: a heavy American gothic for headings and UI,
 // a sober transitional serif for reading.
@@ -25,6 +26,12 @@ export const metadata: Metadata = {
   title: "DCF Lab",
   description:
     "Why DCFs get the price wrong even when the math is right. An educational site on discounted cash flow valuation.",
+  appleWebApp: { capable: true, title: "DCF Lab", statusBarStyle: "default" },
+  icons: { apple: "/icons/apple-touch-icon.png" },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#f5f5f4",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -40,6 +47,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <SiteFooter />
         <Reveal />
+        <InstallHint />
       </body>
     </html>
   );
